@@ -1,5 +1,9 @@
 # Doorman
 
+<p align="center">
+  <a href="https://github.com/ShalalaX/doorman/releases/latest"><img src="docs/doorman.png" width="900" alt="Doorman open in the Mac menu bar, listing three blocked items. The first, Pixel Sketch, has Approve &amp; Open and Approve buttons."></a>
+</p>
+
 Approve the apps and installers macOS blocks, right from the menu bar. Doorman shows you who made each one and why it's blocked. If you trust it, approve it with Touch ID or your password.
 
 **[Download the latest release](https://github.com/ShalalaX/doorman/releases/latest)** (needs macOS 27) · [doorman.shalala.io](https://doorman.shalala.io)

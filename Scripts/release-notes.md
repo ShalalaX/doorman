@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/ShalalaX/doorman/main/docs/doorman.png" width="720" alt="Doorman open in the Mac menu bar, listing three blocked items with Approve buttons">
+
 Doorman lists the apps and installers macOS is blocking and lets you approve them from the menu bar. It needs macOS 27.
 
 ### Install
