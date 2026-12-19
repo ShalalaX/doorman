@@ -18,7 +18,7 @@ You only do this the first time you open it. Then look for the door in your menu
 
 ### Why macOS blocks it
 
-Doorman isn't notarized, because that takes Apple's $99-a-year developer membership. The warning means Apple hasn't checked the app, not that it found something wrong. If you'd rather not take that on trust, read the code here and [build it yourself](#build-and-test).
+Doorman isn't notarized, because that takes Apple's $99-a-year developer membership. The warning means Apple hasn't checked the app, not that it found something wrong. If you'd rather not take that on trust, all the code is here to read.
 
 To check that your download is the file published here, put `Doorman.zip` and `Doorman.zip.sha256` in the same folder and run this there:
 
@@ -39,17 +39,3 @@ Doorman can't tell you an app is safe. Only approve apps from a source you trust
 - It watches Downloads, `/Applications` and `~/Applications` for `.app` and `.pkg` files that are quarantined, not yet approved, and rejected by Gatekeeper (`spctl --assess`).
 - Approving sets the user-approved bit (`0x0040`) in that item's `com.apple.quarantine` attribute. Gatekeeper stays on for everything else.
 - The item is checked again right before it is approved, so one that was swapped in the meantime is not.
-
-## Build and test
-
-Needs Xcode 27. This makes `Doorman.app`, which macOS doesn't block because you built it:
-
-```sh
-./build.sh
-```
-
-```sh
-Tests/run.sh
-```
-
-The build is signed ad hoc unless `SIGN_IDENTITY` names a certificate. The tests don't cover revoked signatures.
