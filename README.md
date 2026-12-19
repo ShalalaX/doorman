@@ -1,27 +1,57 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/doorman-dark.png">
+    <img src="public/doorman-light.png" alt="Doorman's list of blocked apps, with Approve buttons" width="360">
+  </picture>
+</p>
+
 # Doorman
 
-A macOS 27 menu bar app that lists the apps and installers macOS is blocking, and lets you approve them one at a time with Touch ID or your password.
+Approve the apps and installers macOS blocks, right from the menu bar. Doorman shows you who made each one and why it's blocked. If you trust it, approve it with Touch ID or your password.
 
-Download: https://doorman.shalala.io
+**[Download the latest release](https://github.com/ShalalaX/doorman/releases/latest)** (needs macOS 27) · [doorman.shalala.io](https://doorman.shalala.io)
+
+## Install
+
+1. Download `Doorman.zip` from the [latest release](https://github.com/ShalalaX/doorman/releases/latest), unzip it and drag Doorman to Applications.
+2. Open it. macOS says it wasn't opened. Click **Done**.
+3. Go to **System Settings > Privacy & Security**, scroll down and click **Open Anyway** next to Doorman.
+
+You only do this the first time you open it. Then look for the door in your menu bar. If you can't see it, open Doorman again and the list appears.
+
+### Why macOS blocks it
+
+Doorman isn't notarized, because that takes Apple's $99-a-year developer membership. The warning means Apple hasn't checked the app, not that it found something wrong. If you'd rather not take that on trust, read the code here and [build it yourself](#build-and-test).
+
+To check that your download is the file published here, put `Doorman.zip` and `Doorman.zip.sha256` in the same folder and run this there:
+
+```sh
+shasum -a 256 -c Doorman.zip.sha256
+```
+
+## What it won't approve
+
+- Apps that were changed after their developer signed them.
+- Apps whose signature has been revoked, often because of malware.
+- Unsigned Apple silicon apps, which can't run anyway.
+
+Doorman can't tell you an app is safe. Only approve apps from a source you trust. Once you've opened an approved app, you can't take the approval back.
 
 ## How it works
 
-- It watches Downloads, /Applications and ~/Applications for `.app` and `.pkg` files that are quarantined, not yet approved, and rejected by Gatekeeper (`spctl --assess`).
+- It watches Downloads, `/Applications` and `~/Applications` for `.app` and `.pkg` files that are quarantined, not yet approved, and rejected by Gatekeeper (`spctl --assess`).
 - Approving sets the user-approved bit (`0x0040`) in that item's `com.apple.quarantine` attribute. Gatekeeper stays on for everything else.
 - The item is checked again right before it is approved, so one that was swapped in the meantime is not.
-- It won't approve items that were changed after a developer signed them, items with a revoked signature, or unsigned Apple silicon apps, which can't run anyway.
-
-An approval can't be taken back: macOS ignores the change once the app has been opened.
 
 ## Build and test
 
-Needs Xcode 27.
+Needs Xcode 27. This makes `Doorman.app`, which macOS doesn't block because you built it:
 
-```bash
+```sh
 ./build.sh
 ```
 
-```bash
+```sh
 Tests/run.sh
 ```
 
