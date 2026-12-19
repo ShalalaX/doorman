@@ -1,10 +1,3 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/doorman-dark.png">
-    <img src="public/doorman-light.png" alt="Doorman's list of blocked apps, with Approve buttons" width="360">
-  </picture>
-</p>
-
 # Doorman
 
 Approve the apps and installers macOS blocks, right from the menu bar. Doorman shows you who made each one and why it's blocked. If you trust it, approve it with Touch ID or your password.
