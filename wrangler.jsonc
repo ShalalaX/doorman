@@ -1,0 +1,7 @@
+{
+  // Cloudflare settings for this site. "pattern" is its web address.
+  "name": "doorman",
+  "compatibility_date": "2026-12-12",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "doorman.shalala.io", "custom_domain": true }]
+}

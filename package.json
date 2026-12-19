@@ -1,0 +1,6 @@
+{
+  "name": "doorman",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "bash Scripts/build-site.sh" }
+}
